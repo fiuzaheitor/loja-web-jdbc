@@ -1,5 +1,9 @@
 # Loja Web
 
+[![Abrir no GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/fiuzaheitor/loja-web-jdbc)
+
+No GitHub Codespaces, o banco e a loja sobem sozinhos ao abrir o ambiente e a porta 8080 abre no navegador. Se ela não abrir, use a aba Portas.
+
 Na pasta do projeto, execute `docker compose up --build` e abra `http://localhost:8080`.
 
 Para testar o login, use `cliente@loja.test` com a senha `loja1234`.

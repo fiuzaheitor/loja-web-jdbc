@@ -1,0 +1,19 @@
+{
+  "name": "Loja Web",
+  "image": "mcr.microsoft.com/devcontainers/java:17",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "none",
+      "installMaven": "true"
+    },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "Loja",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postStartCommand": "docker compose up --build -d"
+}
