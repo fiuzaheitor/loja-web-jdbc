@@ -4,4 +4,38 @@
          xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
          version="4.0">
     <display-name>Loja Web</display-name>
+
+    <listener>
+        <listener-class>br.edu.ifto.web.listener.InicializacaoListener</listener-class>
+    </listener>
+    <listener>
+        <listener-class>br.edu.ifto.web.listener.SessaoListener</listener-class>
+    </listener>
+
+    <filter>
+        <filter-name>EncodingFilter</filter-name>
+        <filter-class>br.edu.ifto.web.filter.EncodingFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>AutenticacaoFilter</filter-name>
+        <filter-class>br.edu.ifto.web.filter.AutenticacaoFilter</filter-class>
+    </filter>
+
+    <!-- A ordem dos filter-mapping define a ordem: EncodingFilter, depois AutenticacaoFilter -->
+    <filter-mapping>
+        <filter-name>EncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>AutenticacaoFilter</filter-name>
+        <url-pattern>/produtos</url-pattern>
+        <url-pattern>/carrinho</url-pattern>
+        <url-pattern>/carrinho/*</url-pattern>
+        <url-pattern>/checkout</url-pattern>
+        <url-pattern>/pedidos</url-pattern>
+    </filter-mapping>
+
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
 </web-app>

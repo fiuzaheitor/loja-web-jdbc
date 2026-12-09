@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -44,6 +45,12 @@
     </section>
 </main>
 
-<footer><div class="container">Programação para Web I</div></footer>
+<footer>
+    <div class="container">
+        <p>Programação para Web I</p>
+        <p>Aplicação iniciada em: <fmt:formatDate value="${applicationScope.inicioAplicacao}" pattern="dd/MM/yyyy HH:mm:ss" timeZone="America/Araguaina"/></p>
+        <p>Sessões ativas: ${applicationScope.sessoesAtivas}</p>
+    </div>
+</footer>
 </body>
 </html>
