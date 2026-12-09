@@ -60,3 +60,17 @@ Os testes obrigatórios podem ser executados com a loja no ar:
 ```bash
 sh src/test/testes.sh
 ```
+
+## Capturas de tela
+
+Página inicial com o usuário logado, a hora de início e as sessões ativas:
+
+![Página inicial](docs/capturas/inicio.png)
+
+Checkout:
+
+![Checkout](docs/capturas/checkout.png)
+
+Acesso a /produtos sem login, redirecionado para /login (janela anônima):
+
+![Redirecionamento para /login](docs/capturas/redirecionamento-login.png)
