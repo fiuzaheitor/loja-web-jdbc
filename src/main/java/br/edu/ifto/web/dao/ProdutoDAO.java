@@ -9,8 +9,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ProdutoDAO {
-    public List<Produto> listarTodos() {
-        String sql = "SELECT id, nome, descricao, preco, icone FROM produtos ORDER BY id";
+    public List<Produto> listarAtivos() {
+        String sql = "SELECT id, nome, descricao, preco, icone FROM produto WHERE ativo ORDER BY id";
         try (Connection con = ConnectionFactory.abrir();
              PreparedStatement stmt = con.prepareStatement(sql);
              ResultSet rs = stmt.executeQuery()) {
@@ -24,7 +24,20 @@ public class ProdutoDAO {
         }
     }
 
-    static Produto lerProduto(ResultSet rs) throws SQLException {
+    public Produto buscarAtivo(int id) {
+        String sql = "SELECT id, nome, descricao, preco, icone FROM produto WHERE id = ? AND ativo";
+        try (Connection con = ConnectionFactory.abrir();
+             PreparedStatement stmt = con.prepareStatement(sql)) {
+            stmt.setInt(1, id);
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next() ? lerProduto(rs) : null;
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("Erro ao consultar o produto", e);
+        }
+    }
+
+    private static Produto lerProduto(ResultSet rs) throws SQLException {
         return new Produto(rs.getInt("id"), rs.getString("nome"), rs.getString("descricao"),
                 rs.getBigDecimal("preco"), rs.getString("icone"));
     }

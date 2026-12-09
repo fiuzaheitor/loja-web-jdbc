@@ -1,6 +1,8 @@
 package br.edu.ifto.web.servlet;
 
-import br.edu.ifto.web.dao.CarrinhoDAO;
+import br.edu.ifto.web.dao.ProdutoDAO;
+import br.edu.ifto.web.model.Carrinho;
+import br.edu.ifto.web.model.Produto;
 import java.io.IOException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -10,7 +12,7 @@ import javax.servlet.http.HttpSession;
 
 @WebServlet("/carrinho/itens")
 public class CarrinhoItemServlet extends HttpServlet {
-    private final CarrinhoDAO carrinhos = new CarrinhoDAO();
+    private final ProdutoDAO produtos = new ProdutoDAO();
 
     private int produtoId(HttpServletRequest request) {
         try {
@@ -27,12 +29,15 @@ public class CarrinhoItemServlet extends HttpServlet {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Produto inválido.");
             return;
         }
+        Produto produto = produtos.buscarAtivo(id);
+        if (produto == null) {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND, "Produto não encontrado.");
+            return;
+        }
         HttpSession sessao = request.getSession();
+        Carrinho carrinho = SessaoCarrinho.carrinho(sessao);
         synchronized (sessao) {
-            if (!carrinhos.adicionar(SessaoCarrinho.chave(sessao), id)) {
-                response.sendError(HttpServletResponse.SC_NOT_FOUND, "Produto não encontrado.");
-                return;
-            }
+            carrinho.adicionar(produto);
         }
         response.sendRedirect(request.getContextPath() + "/carrinho");
     }
@@ -45,8 +50,9 @@ public class CarrinhoItemServlet extends HttpServlet {
             return;
         }
         HttpSession sessao = request.getSession();
+        Carrinho carrinho = SessaoCarrinho.carrinho(sessao);
         synchronized (sessao) {
-            carrinhos.remover(SessaoCarrinho.chave(sessao), id);
+            carrinho.remover(id);
         }
         response.setStatus(HttpServletResponse.SC_NO_CONTENT);
     }

@@ -8,8 +8,11 @@ import java.sql.SQLException;
 
 public class UsuarioDAO {
     public Usuario autenticar(String email, String senha) {
-        String sql = "SELECT id, nome, email FROM usuarios "
-                + "WHERE email = lower(trim(?)) AND senha_hash = crypt(?, senha_hash)";
+        if (email == null || senha == null) {
+            return null;
+        }
+        String sql = "SELECT id, nome, email FROM usuario "
+                + "WHERE email = lower(trim(?)) AND ativo AND senha = crypt(?, senha)";
         try (Connection con = ConnectionFactory.abrir();
              PreparedStatement stmt = con.prepareStatement(sql)) {
             stmt.setString(1, email);

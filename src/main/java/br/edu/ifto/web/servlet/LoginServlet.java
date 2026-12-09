@@ -1,6 +1,5 @@
 package br.edu.ifto.web.servlet;
 
-import br.edu.ifto.web.dao.CarrinhoDAO;
 import br.edu.ifto.web.dao.UsuarioDAO;
 import br.edu.ifto.web.model.Usuario;
 import java.io.IOException;
@@ -14,11 +13,11 @@ import javax.servlet.http.HttpSession;
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
     private final UsuarioDAO usuarios = new UsuarioDAO();
-    private final CarrinhoDAO carrinhos = new CarrinhoDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        if (request.getSession().getAttribute("usuarioLogado") != null) {
+        HttpSession sessao = request.getSession(false);
+        if (sessao != null && sessao.getAttribute("usuarioLogado") != null) {
             response.sendRedirect(request.getContextPath() + "/");
             return;
         }
@@ -27,7 +26,6 @@ public class LoginServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        request.setCharacterEncoding("UTF-8");
         Usuario usuario = usuarios.autenticar(request.getParameter("email"), request.getParameter("senha"));
         if (usuario == null) {
             request.setAttribute("erroLogin", true);
@@ -36,15 +34,9 @@ public class LoginServlet extends HttpServlet {
         }
 
         HttpSession sessao = request.getSession();
-        synchronized (sessao) {
-            if (sessao.getAttribute("usuarioLogado") == null) {
-                String conta = "usuario-" + usuario.getId();
-                carrinhos.juntar(SessaoCarrinho.chave(sessao), conta);
-                request.changeSessionId();
-                sessao.setAttribute("carrinho", conta);
-                sessao.setAttribute("usuarioLogado", usuario);
-            }
-        }
+        request.changeSessionId();
+        sessao.setAttribute("usuarioLogado", usuario);
+        SessaoCarrinho.carrinho(sessao);
         response.sendRedirect(request.getContextPath() + "/");
     }
 }

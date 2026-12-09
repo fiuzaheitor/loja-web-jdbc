@@ -13,6 +13,10 @@ public class ItemCarrinho implements Serializable {
         this.quantidade = quantidade;
     }
 
+    void somar(int quantidade) {
+        this.quantidade += quantidade;
+    }
+
     public Produto getProduto() {
         return produto;
     }
