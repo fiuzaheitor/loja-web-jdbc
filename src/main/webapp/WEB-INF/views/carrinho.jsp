@@ -66,6 +66,9 @@
                     <h3>Resumo do pedido</h3>
                     <div class="resumo-linha"><span>Itens</span><strong>${quantidadeTotal}</strong></div>
                     <div class="resumo-linha total"><span>Total</span><strong><fmt:formatNumber value="${valorTotal}" type="currency"/></strong></div>
+                    <form action="checkout" method="get">
+                        <button class="btn btn-primario btn-bloco" type="submit">Finalizar compra</button>
+                    </form>
                     <a class="btn btn-secundario btn-bloco" href="produtos">Continuar comprando</a>
                     <button id="btn-limpar" class="btn btn-perigo btn-bloco" type="button">Limpar carrinho</button>
                 </aside>
